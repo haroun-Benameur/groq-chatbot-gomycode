@@ -1,0 +1,27 @@
+# Variables d'environnement locales (garder le modèle versionnable)
+.env
+.env.*
+!.env.example
+
+# Environnements virtuels
+.venv/
+venv/
+env/
+ENV/
+
+# Fichiers et caches Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Tests et outils de qualité
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Paquets et artefacts de build
+build/
+dist/
+*.egg-info/
