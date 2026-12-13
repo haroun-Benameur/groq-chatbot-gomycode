@@ -27,11 +27,14 @@ SYSTEM_PROMPT = (
 )
 
 
-def ask_llm(message, system_prompt=SYSTEM_PROMPT, max_tokens=1000):
-    messages = [
-        {"role": "system", "content": system_prompt},
-        {"role": "user", "content": message},
-    ]
+def ask_llm(message=None, system_prompt=SYSTEM_PROMPT, max_tokens=1000,history=None):
+
+    if history is None:
+        history = [{"role": "user",
+                    "content": message}]
+
+    messages = [{"role": "system","content": system_prompt}] + history
+        
 
     for model in MODELS:
         for attempt in range(3):

@@ -19,7 +19,7 @@ def get_message(db: Session, msg_id: int):
 
 
 def get_messages_by_conversation(db: Session, conversation_id: int):
-    return db.query(Message).filter(Message.conversation_id == conversation_id).all()
+    return db.query(Message).filter(Message.conversation_id == conversation_id).order_by(Message.id).all()
 
 
 def update_message(db: Session, msg: Message, role: str = None, content: str = None) -> Message:
